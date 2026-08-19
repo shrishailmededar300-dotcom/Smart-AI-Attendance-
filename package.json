@@ -1,0 +1,16 @@
+{
+  "name": "smart-attendance-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intelligent attendance system with face recognition and geo-fencing",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:ai\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:ai": "cd ai-service && venv\\Scripts\\python -m uvicorn app.main:app --reload --port 8000",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend && pip install -r ai-service/requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
